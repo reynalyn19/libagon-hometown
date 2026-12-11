@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Municipality of Libagon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage">
+
+    <!-- Sticky Navigation Header -->
+    <header class="navbar">
+        <a href="home.html" class="brand">
+            <div class="logo-emblem" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" stroke="#D4AF37" stroke-width="1.8"/>
+                    <path d="M10 31C14.5 28.5 19.5 28.5 24 31C28.5 33.5 33.5 33.5 38 31" stroke="#A3D9A5" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M13 36C17 34 21 34 24 36C27 38 31 38 35 36" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M24 28V16" stroke="#F8F6F0" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M24 16C20 13 15 14 13 17" stroke="#A3D9A5" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M24 16C28 13 33 14 35 17" stroke="#A3D9A5" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M24 16C21 11 17 11 15 13" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M24 16C27 11 31 11 33 13" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-main">LIBAGON</span>
+                <span class="logo-sub">SOUTHERN LEYTE</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="government.html">Government</a>
+            <a href="tourism.html">Tourism</a>
+            <a href="events.html">Events</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Page Hero Banner -->
+    <section class="home-hero" style="background-image: url('Municipal.jpeg'); min-height: 360px;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="eyebrow">GET IN TOUCH</span>
+            <h1>Connect With Libagon</h1>
+            <p>
+                Have questions about visiting our hometown, local events, or municipal
+                services? Write a message below and click Send.
+            </p>
+        </div>
+    </section>
+
+    <main class="main-container">
+        <div class="editorial-grid">
+            <article class="editorial-card">
+                <span class="card-tag">MUNICIPAL HALL</span>
+                <h3>Visit or Reach Out</h3>
+                <p style="margin-bottom: 16px;">
+                    Our municipal offices are open Monday to Friday to assist residents,
+                    guests, and travelers exploring the Municipality of Libagon.
+                </p>
+                <p><strong>Address:</strong> Municipal Hall, Barangay Jubas (Poblacion), Libagon, Southern Leyte 6615</p>
+                <p style="margin-top: 8px;"><strong>Office Hours:</strong> Monday – Friday, 8:00 AM – 5:00 PM</p>
+                <p style="margin-top: 8px;"><strong>Email:</strong> info@libagon-hometown.ph</p>
+            </article>
+
+            <article class="editorial-card">
+                <span class="card-tag">SEND A MESSAGE</span>
+                <h3>Hometown Inquiry</h3>
+
+                <form id="mock-contact-form" style="display: flex; flex-direction: column; gap: 14px; margin-top: 12px;">
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Your Full Name"
+                        required
+                        style="padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(23,56,45,0.2); font-family: inherit; font-size: 14px;"
+                    >
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Your Email Address"
+                        required
+                        style="padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(23,56,45,0.2); font-family: inherit; font-size: 14px;"
+                    >
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="Subject"
+                        required
+                        style="padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(23,56,45,0.2); font-family: inherit; font-size: 14px;"
+                    >
+                    <textarea
+                        name="message"
+                        rows="4"
+                        placeholder="Type your message here..."
+                        required
+                        style="padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(23,56,45,0.2); font-family: inherit; font-size: 14px; resize: vertical;"
+                    ></textarea>
+                    <button
+                        type="submit"
+                        id="send-btn"
+                        class="btn-primary"
+                        style="border: none; cursor: pointer; align-self: flex-start;"
+                    >
+                        Send
+                    </button>
+                </form>
+
+                <p id="send-notice" style="margin-top: 14px; font-size: 14px; font-weight: 600; color: #2d6a4f; display: none;"></p>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-title">Municipality of Libagon</p>
+            <p class="footer-sub">Province of Southern Leyte • Eastern Visayas, Philippines</p>
+            <p class="footer-copy">&copy; 2026 Libagon Hometown Showcase. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById("mock-contact-form");
+        const sendBtn = document.getElementById("send-btn");
+        const notice = document.getElementById("send-notice");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            sendBtn.disabled = true;
+            sendBtn.textContent = "Sending...";
+            notice.style.display = "none";
+
+            setTimeout(function () {
+                form.reset();
+                sendBtn.disabled = false;
+                sendBtn.textContent = "Send";
+                notice.textContent = "Your message has been sent.";
+                notice.style.display = "block";
+            }, 600);
+        });
+    </script>
+
+</body>
+</html>
