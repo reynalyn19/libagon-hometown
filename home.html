@@ -3,15 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Municipality of Libagon</title>
+    <title>Home | Municipality of Libagon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="subpage">
 
+    <!-- Navigation Header with Libagon Logo -->
     <header class="navbar">
         <a href="home.html" class="brand">
-            <div class="logo-badge">
-                <span class="logo-icon">🌴</span>
+            <div class="logo-emblem" aria-hidden="true">
+                <!-- Custom SVG Coastal & Palm Emblem -->
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" stroke="#D4AF37" stroke-width="1.8"/>
+                    <path d="M10 31C14.5 28.5 19.5 28.5 24 31C28.5 33.5 33.5 33.5 38 31" stroke="#A3D9A5" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M13 36C17 34 21 34 24 36C27 38 31 38 35 36" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M24 28V16" stroke="#F8F6F0" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M24 16C20 13 15 14 13 17" stroke="#A3D9A5" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M24 16C28 13 33 14 35 17" stroke="#A3D9A5" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M24 16C21 11 17 11 15 13" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M24 16C27 11 31 11 33 13" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
             </div>
             <div class="logo-text">
                 <span class="logo-main">LIBAGON</span>
@@ -29,95 +43,135 @@
         </nav>
     </header>
 
-    <!-- Hero Banner -->
+    <!-- Editorial Hero Section -->
     <section class="home-hero">
+        <div class="hero-overlay"></div>
         <div class="hero-content">
-            <span class="pill-tag">A SANCTUARY BY THE SEA</span>
-            <h2>Where Emerald Hills Embrace the Calm Waters of Sogod Bay</h2>
+            <span class="eyebrow">PROVINCE OF SOUTHERN LEYTE • EASTERN VISAYAS</span>
+            <h1>Where Emerald Ridges Meet the Tranquil Waters of Sogod Bay</h1>
             <p>
-                Tucked along the sun-drenched eastern coast of Southern Leyte, Libagon is a
-                tranquil coastal town where lush mountain trails, crystalline shores, and
-                time-honored Visayan warmth come together.
+                A serene coastal sanctuary celebrated for its untouched shorelines, refreshing
+                mountain waterfalls, and the timeless warmth of its people.
             </p>
-        </div>
-    </section>
-
-    <!-- Rich Descriptive Narrative -->
-    <section class="intro-section">
-        <div class="intro-grid">
-            <article class="intro-card">
-                <div class="card-badge">SPIRIT &amp; HERITAGE</div>
-                <h3>A Hometown Woven from Nature and Tradition</h3>
-                <p>
-                    Life in Libagon moves to the gentle rhythm of sea breezes and rustling palms.
-                    Across fourteen close-knit barangays, fertile farmlands meet quiet fishing
-                    villages, preserving a way of life defined by genuine hospitality, colorful
-                    town fiestas, and deep pride in local roots. Whether drifting on a floating
-                    balsa over turquoise water or cooling off beneath hidden forest cascades,
-                    every corner invites visitors to slow down and feel at home.
-                </p>
-                <div class="quick-stats">
-                    <div class="stat">
-                        <strong>14</strong>
-                        <span>Barangays</span>
-                    </div>
-                    <div class="stat">
-                        <strong>Coastal</strong>
-                        <span>Eco-Sanctuary</span>
-                    </div>
-                    <div class="stat">
-                        <strong>Vibrant</strong>
-                        <span>Visayan Culture</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="intro-card">
-                <div class="card-badge">COASTAL GEOGRAPHY</div>
-                <h3>Nestled Along the Eastern Curve of Sogod Bay</h3>
-                <p>
-                    Gracing the scenic eastern shoreline of Sogod Bay in Southern Leyte, Eastern
-                    Visayas, Libagon lies between the northern gateway of Sogod and the southern
-                    peninsula of Liloan. Framed by verdant inland ridges on one side and the deep,
-                    sheltered blue expanse of the bay on the other, its sweeping coastal highway
-                    opens up to panoramic ocean horizons, quiet coves, and golden sunsets.
-                </p>
-                <div class="location-box">
-                    <p><strong>Province:</strong> Southern Leyte, Philippines</p>
-                    <p><strong>Region:</strong> Eastern Visayas (Region VIII)</p>
-                    <p><strong>Setting:</strong> Eastern Shoreline of Sogod Bay</p>
-                </div>
-            </article>
-        </div>
-
-        <!-- Visual Highlights -->
-        <div class="preview-strip">
-            <div class="preview-card">
-                <img src="Municipal.jpeg" alt="Libagon Municipal Hall">
-                <div class="preview-caption">
-                    <h4>Heart of the Community</h4>
-                    <p>A welcoming civic center dedicated to progress and public service.</p>
-                </div>
-            </div>
-            <div class="preview-card">
-                <img src="malipayon-shore.jpg" alt="Malipayon Shore in Libagon">
-                <div class="preview-caption">
-                    <h4>Sunlit Shores of Sogod Bay</h4>
-                    <p>Gentle waves, coastal breezes, and unforgettable twilight skies.</p>
-                </div>
-            </div>
-            <div class="preview-card">
-                <img src="falls.jpg" alt="Waterfalls in Libagon">
-                <div class="preview-caption">
-                    <h4>Hidden Mountain Cascades</h4>
-                    <p>Pure, refreshing waters tucked deep within emerald foliage.</p>
-                </div>
+            <div class="hero-actions">
+                <a href="tourism.html" class="btn-primary">Explore Destinations</a>
+                <a href="about.html" class="btn-outline">Our Heritage</a>
             </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2026 Municipality of Libagon, Southern Leyte. All rights reserved.</p>
+    <!-- Refined Introduction Section -->
+    <main class="main-container">
+        <section class="story-intro">
+            <div class="section-heading">
+                <span class="eyebrow-dark">DISCOVER OUR HOMETOWN</span>
+                <h2>A Peaceful Haven Carved by Sea and Mountain</h2>
+                <p class="lead-text">
+                    Gracing the scenic eastern curve of Sogod Bay, the Municipality of Libagon
+                    is a harmonious blend of lush agricultural hills and sheltered coastal coves.
+                    Framed by Sogod to the north and Liloan to the south, this fourteen-barangay
+                    community invites travelers to slow down—whether drifting on a bamboo balsa
+                    over clear turquoise waters, breathing in cool mountain mist beside hidden
+                    forest cascades, or sharing stories in cozy seaside cafés.
+                </p>
+            </div>
+
+            <div class="editorial-grid">
+                <article class="editorial-card">
+                    <span class="card-tag">SPIRIT &amp; COMMUNITY</span>
+                    <h3>Rooted in Hospitality and Living Tradition</h3>
+                    <p>
+                        Life in Libagon follows the gentle rhythm of ocean tides and swaying
+                        coconut groves. Across its fourteen close-knit barangays, vibrant town
+                        fiestas, agricultural heritage, and neighborly generosity reflect a deep
+                        sense of pride and belonging passed down through generations.
+                    </p>
+                </article>
+
+                <article class="editorial-card">
+                    <span class="card-tag">COASTAL SETTING</span>
+                    <h3>Nestled on the Eastern Shore of Sogod Bay</h3>
+                    <p>
+                        Situated in Region VIII (Eastern Visayas), Libagon enjoys sweeping views
+                        across Sogod Bay's calm, sunlit waters. Its scenic coastal highway links
+                        verdant inland trails with golden-hour shores, making it one of Southern
+                        Leyte's most refreshing escapes.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Elegant Facts Bar -->
+            <div class="facts-bar">
+                <div class="fact-item">
+                    <span class="fact-value">14</span>
+                    <span class="fact-label">Close-Knit Barangays</span>
+                </div>
+                <div class="fact-divider"></div>
+                <div class="fact-item">
+                    <span class="fact-value">Sogod Bay</span>
+                    <span class="fact-label">Eastern Coastal Gem</span>
+                </div>
+                <div class="fact-divider"></div>
+                <div class="fact-item">
+                    <span class="fact-value">Region VIII</span>
+                    <span class="fact-label">Southern Leyte, Philippines</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curated Visual Showcase -->
+        <section class="showcase-section">
+            <div class="section-heading">
+                <span class="eyebrow-dark">GLIMPSES OF LIBAGON</span>
+                <h2>Landmarks &amp; Natural Treasures</h2>
+            </div>
+
+            <div class="showcase-grid">
+                <figure class="showcase-card">
+                    <img src="Municipal.jpeg" alt="Libagon Municipal Hall">
+                    <figcaption>
+                        <span class="place-tag">CIVIC CENTER</span>
+                        <h4>Municipal Hall of Libagon</h4>
+                        <p>The heart of local governance, community service, and hometown pride.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="showcase-card">
+                    <img src="malipayon-shore.jpg" alt="Malipayon Shore">
+                    <figcaption>
+                        <span class="place-tag">COASTLINE</span>
+                        <h4>Malipayon Shore</h4>
+                        <p>Calm bay waters, soft coastal breezes, and unforgettable twilight skies.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="showcase-card">
+                    <img src="falls.jpg" alt="Libagon Waterfalls">
+                    <figcaption>
+                        <span class="place-tag">ECO-ADVENTURE</span>
+                        <h4>Hidden Forest Falls</h4>
+                        <p>Crystal-clear mountain cascades surrounded by lush tropical foliage.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="showcase-card">
+                    <img src="balsa.jpg" alt="Floating Balsa in Libagon">
+                    <figcaption>
+                        <span class="place-tag">LEISURE</span>
+                        <h4>Floating Balsa Experience</h4>
+                        <p>Relaxing bamboo cottages floating gently over serene emerald waters.</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-title">Municipality of Libagon</p>
+            <p class="footer-sub">Province of Southern Leyte • Eastern Visayas, Philippines</p>
+            <p class="footer-copy">&copy; 2026 Libagon Hometown Showcase. All rights reserved.</p>
+        </div>
     </footer>
 
 </body>
