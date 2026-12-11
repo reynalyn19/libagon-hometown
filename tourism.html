@@ -11,6 +11,7 @@
 </head>
 <body class="subpage">
 
+    <!-- Sticky Navigation Header -->
     <header class="navbar">
         <a href="home.html" class="brand">
             <div class="logo-emblem" aria-hidden="true">
@@ -41,14 +42,15 @@
         </nav>
     </header>
 
+    <!-- Page Hero Banner -->
     <section class="home-hero" style="background-image: url('malipayon-shore.jpg'); min-height: 380px;">
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <span class="eyebrow">DESTINATIONS &amp; ESCAPES</span>
             <h1>Explore the Beauty of Libagon</h1>
             <p>
-                From sunlit shores and floating bamboo balsas to cool forest waterfalls
-                and cozy local cafés, discover unforgettable spots across our town.
+                Click any landmark or destination below to read more about its history,
+                setting, and visitor highlights.
             </p>
         </div>
     </section>
@@ -56,66 +58,47 @@
     <main class="main-container">
         <section class="showcase-section">
             <div class="section-heading">
-                <span class="eyebrow-dark">MUST-VISIT SPOTS</span>
-                <h2>Wonders of Sea, Mountain, and Town</h2>
+                <span class="eyebrow-dark">GLIMPSES OF LIBAGON</span>
+                <h2>Landmarks &amp; Natural Treasures</h2>
                 <p class="lead-text">
-                    Take a closer look at the peaceful getaways and beloved local spots that
-                    make the Municipality of Libagon a refreshing destination all year round.
+                    Select a card to open its full story and details.
                 </p>
             </div>
 
             <div class="showcase-grid">
-                <figure class="showcase-card">
+                <figure class="showcase-card" data-spot="municipal">
+                    <img src="Municipal.jpeg" alt="Municipal Hall of Libagon (Centennial Building)">
+                    <figcaption>
+                        <span class="place-tag">CIVIC CENTER</span>
+                        <h4>Municipal Hall of Libagon</h4>
+                        <p>The heart of local governance, community service, and hometown pride.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="showcase-card" data-spot="shore">
                     <img src="malipayon-shore.jpg" alt="Malipayon Shore">
                     <figcaption>
-                        <span class="place-tag">BEACH &amp; SUNSET</span>
+                        <span class="place-tag">COASTLINE</span>
                         <h4>Malipayon Shore</h4>
-                        <p>A serene stretch of coastline ideal for afternoon walks, sea breezes, and golden twilight views.</p>
+                        <p>Calm coastal waters, soft sea breezes, and unforgettable twilight skies.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="showcase-card">
-                    <img src="balsa.jpg" alt="Floating Balsa">
-                    <figcaption>
-                        <span class="place-tag">COASTAL LEISURE</span>
-                        <h4>Floating Balsa Cottages</h4>
-                        <p>Unwind with family and friends aboard traditional bamboo rafts floating gently on calm emerald waters.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="showcase-card">
-                    <img src="falls.jpg" alt="Libagon Waterfalls">
-                    <figcaption>
-                        <span class="place-tag">NATURE TRAIL</span>
-                        <h4>Libagon Forest Falls</h4>
-                        <p>Cool, crystal-clear mountain waters cascading through lush tropical greenery.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="showcase-card">
-                    <img src="fallss.jpg" alt="Upland Cascades">
+                <figure class="showcase-card" data-spot="falls">
+                    <img src="falls.jpg" alt="Uwan-Uwanan Falls">
                     <figcaption>
                         <span class="place-tag">ECO-ADVENTURE</span>
-                        <h4>Hidden Upland Cascades</h4>
-                        <p>A tranquil natural pool tucked into Libagon's quiet wooded hills for refreshing dips.</p>
+                        <h4>Hidden Forest Falls</h4>
+                        <p>Crystal-clear mountain cascades surrounded by lush tropical foliage.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="showcase-card">
-                    <img src="shore.jpg" alt="Libagon Coastline">
+                <figure class="showcase-card" data-spot="balsa">
+                    <img src="balsa.jpg" alt="Balsa Café (Balsa Kafe)">
                     <figcaption>
-                        <span class="place-tag">SEASIDE VIEW</span>
-                        <h4>Libagon Scenic Coastline</h4>
-                        <p>Panoramic ocean horizons framed by swaying coconut palms and peaceful fishing boats.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="showcase-card">
-                    <img src="cafe.jpg" alt="Local Cafe in Libagon">
-                    <figcaption>
-                        <span class="place-tag">LOCAL FLAVORS</span>
-                        <h4>Cozy Hometown Cafés</h4>
-                        <p>Warm coffee, local treats, and relaxing spaces to pause and enjoy Libagon's slow pace.</p>
+                        <span class="place-tag">LEISURE</span>
+                        <h4>Floating Balsa Experience</h4>
+                        <p>Relaxing countryside views, comfort food, and a calm hometown café atmosphere.</p>
                     </figcaption>
                 </figure>
             </div>
@@ -129,6 +112,138 @@
             <p class="footer-copy">&copy; 2026 Libagon Hometown Showcase. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- Landmark / Destination Detail Modal -->
+    <div id="spot-modal" class="spot-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="spot-modal-backdrop" id="modal-backdrop"></div>
+        <div class="spot-modal-card">
+            <button type="button" class="spot-modal-close" id="modal-close" aria-label="Close details">&times;</button>
+            <img id="modal-img" src="" alt="" class="spot-modal-img">
+            <div class="spot-modal-body">
+                <span id="modal-tag" class="place-tag"></span>
+                <h3 id="modal-title"></h3>
+                <p id="modal-summary" class="spot-modal-summary"></p>
+                <div id="modal-highlights" class="spot-modal-highlights"></div>
+                <p id="modal-extra" class="spot-modal-extra"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const spotDetails = {
+                municipal: {
+                    tag: "CIVIC CENTER • BARANGAY JUBAS",
+                    title: "Municipal Hall of Libagon (Centennial Building)",
+                    img: "Municipal.jpeg",
+                    summary: "Built between 1925 and 1928 through voluntary bayanihan labor and designed with intricate latticework often compared to a dollhouse, this historic landmark remains the active municipal hall of Libagon and a declared Cultural and Historical Heritage Site of Southern Leyte.",
+                    highlights: [
+                        "Built: 1925–1928 • Community-built via bayanihan",
+                        "Architecture: Two-story heritage structure with red roof, white railings & ornate latticework",
+                        "Status: Active municipal hall & Southern Leyte heritage site"
+                    ],
+                    extra: "Surrounded by a white fence, trees, and a small plaza in Barangay Jubas, it stands as a lasting symbol of Libagon's civic history and architectural heritage."
+                },
+                shore: {
+                    tag: "COASTLINE • BARANGAY JUBAS",
+                    title: "Malipayon Shore",
+                    img: "malipayon-shore.jpg",
+                    summary: "A beachfront resort and events venue in Barangay Jubas offering scenic views across the water and surrounding hills—ideal for family gatherings, celebrations, and relaxed coastal getaways.",
+                    highlights: [
+                        "Features: Infinity pool with water slide, kids' pool, cottages & event pavilion",
+                        "Activities: Poolside lounging, picnics, grilling, beach volleyball & group gatherings",
+                        "Contacts: +63 956 619 5895 (Resort) • 0926 866 7220 (Events Pavilion)"
+                    ],
+                    extra: "Note: The shoreline itself is rocky, so guests typically swim in the pools while enjoying the coastal breeze and bay views."
+                },
+                falls: {
+                    tag: "ECO-ADVENTURE • BARANGAY CAWAYAN",
+                    title: "Uwan-Uwanan Falls (Hidden Forest Falls)",
+                    img: "falls.jpg",
+                    summary: "Also known as Uwan-Uwanan Gorge, this challenging eco-adventure site features river trekking, creek crossings, steep climbs, and multi-stage waterfalls surrounded by lush greenery. Its name means 'resembling rainfall' due to the constant mist and spray.",
+                    highlights: [
+                        "Trail: 7–9 creek crossings and a 0.5–1 hr trek (up to 2 hrs full ascent)",
+                        "Highlight: Midday sunlight filtering into the narrow gorge like a natural cathedral",
+                        "Hours & Contact: Daily, 6:00 AM – 3:00 PM • 0927 828 8699"
+                    ],
+                    extra: "Tips: Wear trekking shoes with good grip, bring gloves for rope/ladder sections, keep electronics waterproof, and go with a guide on dry days."
+                },
+                balsa: {
+                    tag: "LEISURE & DINING • SITIO ILITOG / BUGASONG",
+                    title: "Balsa Café (Balsa Kafe)",
+                    img: "balsa.jpg",
+                    summary: "A nature-inspired café set amid green rice fields with views toward Mt. Nacolod and the coast, pairing a breezy, relaxed countryside vibe with comfort food and café drinks.",
+                    highlights: [
+                        "Menu Favorites: Beef Caldereta, Pork Lumpia, Veggie Salad, Mango Shake & Tinola Isda",
+                        "Price Range: ₱₱–₱₱₱ (affordable to mid-range)",
+                        "Hours & Contact: Daily, 10:00 AM – 9:00 PM (until 10 PM weekends) • +63 917 328 5767"
+                    ],
+                    extra: "Great for a calm stopover or casual group hangout; expect slightly slower service during peak hours."
+                }
+            };
+
+            const cards = document.querySelectorAll(".showcase-card");
+            const keyOrder = ["municipal", "shore", "falls", "balsa"];
+
+            cards.forEach((card, idx) => {
+                const key = card.dataset.spot || keyOrder[idx];
+                if (!key || !spotDetails[key]) return;
+                card.style.cursor = "pointer";
+                card.setAttribute("tabindex", "0");
+                card.setAttribute("role", "button");
+                card.addEventListener("click", () => openModal(key));
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openModal(key);
+                    }
+                });
+            });
+
+            const modal = document.getElementById("spot-modal");
+            const backdrop = document.getElementById("modal-backdrop");
+            const closeBtn = document.getElementById("modal-close");
+            const modalImg = document.getElementById("modal-img");
+            const modalTag = document.getElementById("modal-tag");
+            const modalTitle = document.getElementById("modal-title");
+            const modalSummary = document.getElementById("modal-summary");
+            const modalHighlights = document.getElementById("modal-highlights");
+            const modalExtra = document.getElementById("modal-extra");
+
+            function openModal(key) {
+                const data = spotDetails[key];
+                if (!data) return;
+
+                modalImg.src = data.img;
+                modalImg.alt = data.title;
+                modalTag.textContent = data.tag;
+                modalTitle.textContent = data.title;
+                modalSummary.textContent = data.summary;
+                modalExtra.textContent = data.extra;
+
+                modalHighlights.innerHTML =
+                    "<ul>" + data.highlights.map(item => `<li>${item}</li>`).join("") + "</ul>";
+
+                modal.classList.add("is-open");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeModal() {
+                modal.classList.remove("is-open");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+            }
+
+            backdrop.addEventListener("click", closeModal);
+            closeBtn.addEventListener("click", closeModal);
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && modal.classList.contains("is-open")) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
